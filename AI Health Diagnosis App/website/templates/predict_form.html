@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container mt-5 pt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header text-center">
+                    <h3>Health Prediction Form</h3>
+                </div>
+                <div class="card-body">
+                    {% if error %}
+                    <div class="alert alert-danger" role="alert">
+                        {{ error }}
+                    </div>
+                    {% endif %}
+                    
+                    <form action="/predict" method="POST">
+                        <div class="form-group mb-3">
+                            <label for="gender" class="form-label">Select Gender:</label>
+                            <select class="form-control" id="gender" name="gender" required>
+                                <option value="">Choose gender</option>
+                                <option value="female">Female</option>
+                                <option value="male">Male</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Original form fields will go here -->
+                        <div id="form-fields" style="display: none;">
+                            <!-- Your existing input fields -->
+                        </div>
+
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary">Predict</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.getElementById('gender').addEventListener('change', function() {
+    const formFields = document.getElementById('form-fields');
+    if (this.value) {
+        formFields.style.display = 'block';
+    } else {
+        formFields.style.display = 'none';
+    }
+});
+</script>
+{% endblock %}  
